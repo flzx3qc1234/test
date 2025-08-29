@@ -70,6 +70,7 @@
                 <a href="#transportation" class="font-medium text-gray-700 hover:text-primary transition-colors">交通信息</a>
                 <a href="#accommodation" class="font-medium text-gray-700 hover:text-primary transition-colors">住宿安排</a>
                 <a href="#budget" class="font-medium text-gray-700 hover:text-primary transition-colors">费用预算</a>
+                <a href="#preparation" class="font-medium text-gray-700 hover:text-primary transition-colors">旅游准备</a>
             </div>
             <div class="md:hidden">
                 <button id="menu-toggle" class="text-gray-700 hover:text-primary focus:outline-none">
@@ -86,6 +87,7 @@
                 <a href="#transportation" class="py-2 font-medium text-gray-700 hover:text-primary transition-colors">交通信息</a>
                 <a href="#accommodation" class="py-2 font-medium text-gray-700 hover:text-primary transition-colors">住宿安排</a>
                 <a href="#budget" class="py-2 font-medium text-gray-700 hover:text-primary transition-colors">费用预算</a>
+                <a href="#preparation" class="py-2 font-medium text-gray-700 hover:text-primary transition-colors">旅游准备</a>
             </div>
         </div>
     </nav>
@@ -512,7 +514,7 @@
             
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                 <!-- 武侯祠 -->
-                <div class="bg-white rounded-xl shadow-md overflow-hidden hover-scale">
+                <div class="bg-white rounded-xl shadow-md overflow-hidden hover-scale cursor-pointer" onclick="openAttractionModal('wuhouci')">
                     <div class="h-48 overflow-hidden">
                         <img src="https://picsum.photos/id/1037/600/400" alt="武侯祠" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
                     </div>
@@ -530,7 +532,7 @@
                 </div>
                 
                 <!-- 锦里古街 -->
-                <div class="bg-white rounded-xl shadow-md overflow-hidden hover-scale">
+                <div class="bg-white rounded-xl shadow-md overflow-hidden hover-scale cursor-pointer" onclick="openAttractionModal('jinli')">
                     <div class="h-48 overflow-hidden">
                         <img src="https://picsum.photos/id/1038/600/400" alt="锦里古街" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
                     </div>
@@ -548,7 +550,7 @@
                 </div>
                 
                 <!-- 人民公园 -->
-                <div class="bg-white rounded-xl shadow-md overflow-hidden hover-scale">
+                <div class="bg-white rounded-xl shadow-md overflow-hidden hover-scale cursor-pointer" onclick="openAttractionModal('renmingongyuan')">
                     <div class="h-48 overflow-hidden">
                         <img src="https://picsum.photos/id/1039/600/400" alt="人民公园" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
                     </div>
@@ -566,7 +568,7 @@
                 </div>
                 
                 <!-- 九寨沟 -->
-                <div class="bg-white rounded-xl shadow-md overflow-hidden hover-scale">
+                <div class="bg-white rounded-xl shadow-md overflow-hidden hover-scale cursor-pointer" onclick="openAttractionModal('jiuzhaigou')">
                     <div class="h-48 overflow-hidden">
                         <img src="https://picsum.photos/id/1040/600/400" alt="九寨沟" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
                     </div>
@@ -584,7 +586,7 @@
                 </div>
                 
                 <!-- 松潘古城 -->
-                <div class="bg-white rounded-xl shadow-md overflow-hidden hover-scale">
+                <div class="bg-white rounded-xl shadow-md overflow-hidden hover-scale cursor-pointer" onclick="openAttractionModal('songpan')">
                     <div class="h-48 overflow-hidden">
                         <img src="https://picsum.photos/id/1041/600/400" alt="松潘古城" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
                     </div>
@@ -602,7 +604,7 @@
                 </div>
                 
                 <!-- 藏迷大剧院 -->
-                <div class="bg-white rounded-xl shadow-md overflow-hidden hover-scale">
+                <div class="bg-white rounded-xl shadow-md overflow-hidden hover-scale cursor-pointer" onclick="openAttractionModal('zangmi')">
                     <div class="h-48 overflow-hidden">
                         <img src="https://picsum.photos/id/1042/600/400" alt="藏迷大剧院" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
                     </div>
@@ -621,6 +623,20 @@
             </div>
         </div>
     </section>
+
+    <!-- 景点详情模态框 -->
+    <div id="attractionModal" class="fixed inset-0 bg-black/50 z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-xl shadow-xl max-w-3xl w-full max-h-[90vh] overflow-y-auto">
+            <div class="flex justify-between items-center p-6 border-b border-gray-200">
+                <h3 id="modalTitle" class="text-2xl font-bold text-primary"></h3>
+                <button onclick="closeAttractionModal()" class="text-gray-500 hover:text-gray-700"><i class="fa fa-times text-xl"></i></button>
+            </div>
+            <div id="modalContent" class="p-6"></div>
+            <div class="p-6 border-t border-gray-200 flex justify-end">
+                <button onclick="closeAttractionModal()" class="bg-primary text-white px-4 py-2 rounded-lg hover:bg-primary/90 transition-colors">关闭</button>
+            </div>
+        </div>
+    </div>
 
     <!-- 交通信息部分 -->
     <section id="transportation" class="py-16 bg-white">
@@ -1037,6 +1053,91 @@
         </div>
     </section>
 
+    <!-- 旅游准备部分 -->
+    <section id="preparation" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-dark">旅游准备与注意事项</h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- 必备物品 -->
+                <div class="bg-gray-50 rounded-xl p-6 shadow-md">
+                    <h3 class="text-2xl font-bold text-primary mb-6 flex items-center">
+                        <i class="fa fa-suitcase text-accent mr-2"></i>
+                        必备物品
+                    </h3>
+                    <ul class="space-y-4">
+                        <li class="flex items-start">
+                            <div class="bg-primary/10 rounded-full p-2 mr-4 mt-1">
+                                <i class="fa fa-id-card text-primary"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-lg mb-1 text-dark">证件类</h4>
+                                <p class="text-gray-600">身份证、银行卡、少量现金</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <div class="bg-primary/10 rounded-full p-2 mr-4 mt-1">
+                                <i class="fa fa-umbrella text-primary"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-lg mb-1 text-dark">衣物类</h4>
+                                <p class="text-gray-600">舒适的鞋子、根据天气准备衣物、雨具、防晒用品</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <div class="bg-primary/10 rounded-full p-2 mr-4 mt-1">
+                                <i class="fa fa-medkit text-primary"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-lg mb-1 text-dark">药品类</h4>
+                                <p class="text-gray-600">常用感冒药、肠胃药、晕车药、创可贴、个人常用药</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <div class="bg-primary/10 rounded-full p-2 mr-4 mt-1">
+                                <i class="fa fa-camera text-primary"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-lg mb-1 text-dark">电子设备</h4>
+                                <p class="text-gray-600">手机、充电器、充电宝、相机</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- 注意事项 -->
+                <div class="bg-gray-50 rounded-xl p-6 shadow-md">
+                    <h3 class="text-2xl font-bold text-primary mb-6 flex items-center">
+                        <i class="fa fa-exclamation-circle text-accent mr-2"></i>
+                        注意事项
+                    </h3>
+                    <ul class="space-y-4">
+                        <li class="flex items-start">
+                            <i class="fa fa-check-circle text-secondary mt-1 mr-2"></i>
+                            <p class="text-gray-700"><span class="font-medium">天气变化：</span>武汉天气多变，出行前请查看天气预报，准备合适的衣物。</p>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-check-circle text-secondary mt-1 mr-2"></i>
+                            <p class="text-gray-700"><span class="font-medium">交通拥堵：</span>武汉市区高峰期可能会出现交通拥堵，建议提前规划行程，预留充足时间。</p>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-check-circle text-secondary mt-1 mr-2"></i>
+                            <p class="text-gray-700"><span class="font-medium">饮食卫生：</span>品尝当地美食时，注意选择卫生条件好的餐厅，避免暴饮暴食。</p>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-check-circle text-secondary mt-1 mr-2"></i>
+                            <p class="text-gray-700"><span class="font-medium">景点预约：</span>部分热门景点需要提前预约，请提前查询并预约，避免耽误行程。</p>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-check-circle text-secondary mt-1 mr-2"></i>
+                            <p class="text-gray-700"><span class="font-medium">个人财物：</span>保管好个人财物，特别是在人多拥挤的地方，注意防盗。</p>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- 页脚 -->
     <footer class="bg-dark text-white py-12">
         <div class="container mx-auto px-4">
@@ -1084,7 +1185,7 @@
                 </div>
             </div>
             <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-500 text-sm">
-                <p>&copy; 2023 武汉旅游规划 版权所有</p>
+                <p>&copy; 2025 旅游规划 版权所有</p>
             </div>
         </div>
     </footer>
@@ -1160,6 +1261,128 @@
             });
         });
 
+        // 行程修改功能
+        function initScheduleEdit() {
+            // 创建编辑模态框
+            const editModal = document.createElement('div');
+            editModal.id = 'scheduleEditModal';
+            editModal.className = 'fixed inset-0 bg-black/50 z-50 hidden flex items-center justify-center p-4';
+            editModal.innerHTML = `
+                <div class="bg-white rounded-xl shadow-xl max-w-3xl w-full max-h-[90vh] overflow-y-auto">
+                    <div class="flex justify-between items-center p-6 border-b border-gray-200">
+                        <h3 id="editModalTitle" class="text-2xl font-bold text-primary">编辑行程</h3>
+                        <button onclick="closeScheduleEditModal()" class="text-gray-500 hover:text-gray-700"><i class="fa fa-times text-xl"></i></button>
+                    </div>
+                    <div class="p-6">
+                        <div class="mb-4">
+                            <label for="daySelection" class="block text-gray-700 font-medium mb-2">选择日期</label>
+                            <select id="daySelection" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary">
+                                <option value="day1">第1天 (10月3日)</option>
+                                <option value="day2">第2天 (10月4日)</option>
+                                <option value="day3">第3天 (10月5日)</option>
+                                <option value="day4">第4天 (10月6日)</option>
+                                <option value="day5">第5天 (10月7日)</option>
+                            </select>
+                        </div>
+                        <div class="mb-4">
+                            <label for="scheduleContent" class="block text-gray-700 font-medium mb-2">行程内容</label>
+                            <textarea id="scheduleContent" rows="10" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary"></textarea>
+                        </div>
+                        <div class="flex justify-end space-x-3">
+                            <button onclick="closeScheduleEditModal()" class="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors">取消</button>
+                            <button onclick="saveScheduleChanges()" class="bg-primary text-white px-4 py-2 rounded-lg hover:bg-primary/90 transition-colors">保存</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(editModal);
+
+            // 添加编辑按钮到导航栏
+            const nav = document.getElementById('navbar');
+            const editButtonContainer = document.createElement('div');
+            editButtonContainer.className = 'hidden md:block';
+            editButtonContainer.innerHTML = `
+                <button id="editScheduleBtn" class="bg-accent text-white px-4 py-2 rounded-lg hover:bg-accent/90 transition-colors ml-4">
+                    编辑行程
+                </button>
+            `;
+            nav.querySelector('.container').appendChild(editButtonContainer);
+
+            // 编辑按钮点击事件
+            document.getElementById('editScheduleBtn').addEventListener('click', function() {
+                const daySelection = document.getElementById('daySelection');
+                const selectedDay = daySelection.value;
+                loadScheduleForEditing(selectedDay);
+                document.getElementById('scheduleEditModal').classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
+            });
+
+            // 日期选择变化事件
+            document.getElementById('daySelection').addEventListener('change', function() {
+                loadScheduleForEditing(this.value);
+            });
+        }
+
+        // 加载行程内容到编辑框
+        function loadScheduleForEditing(dayId) {
+            const scheduleContent = document.getElementById(dayId);
+            const details = scheduleContent.querySelector('.grid');
+            document.getElementById('scheduleContent').value = details.innerHTML;
+            document.getElementById('editModalTitle').textContent = `编辑 ${getDayName(dayId)} 行程`;
+        }
+
+        // 获取日期名称
+        function getDayName(dayId) {
+            const dayNames = {
+                'day1': '第1天 (10月3日)',
+                'day2': '第2天 (10月4日)',
+                'day3': '第3天 (10月5日)',
+                'day4': '第4天 (10月6日)',
+                'day5': '第5天 (10月7日)'
+            };
+            return dayNames[dayId] || dayId;
+        }
+
+        // 保存行程修改
+        function saveScheduleChanges() {
+            const dayId = document.getElementById('daySelection').value;
+            const newContent = document.getElementById('scheduleContent').value;
+            const scheduleContent = document.getElementById(dayId);
+            const details = scheduleContent.querySelector('.grid');
+
+            details.innerHTML = newContent;
+            alert('行程已更新！');
+            closeScheduleEditModal();
+
+            // 保存到本地存储
+            localStorage.setItem(`schedule_${dayId}`, newContent);
+        }
+
+        // 关闭编辑模态框
+        function closeScheduleEditModal() {
+            document.getElementById('scheduleEditModal').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        // 从本地存储加载行程
+        function loadSavedSchedules() {
+            const days = ['day1', 'day2', 'day3', 'day4', 'day5'];
+            days.forEach(dayId => {
+                const savedContent = localStorage.getItem(`schedule_${dayId}`);
+                if (savedContent) {
+                    const scheduleContent = document.getElementById(dayId);
+                    const details = scheduleContent.querySelector('.grid');
+                    details.innerHTML = savedContent;
+                }
+            });
+        }
+
+        // 初始化行程编辑功能
+        window.addEventListener('load', function() {
+            initScheduleEdit();
+            loadSavedSchedules();
+        });
+
         // 费用图表
         function initChart() {
             if (typeof Chart !== 'undefined') {
@@ -1203,6 +1426,182 @@
 
         // 在页面加载完成后初始化图表
         window.addEventListener('load', initChart);
+
+        // 景点详情模态框功能
+        function openAttractionModal(attractionId) {
+            const modal = document.getElementById('attractionModal');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalContent = document.getElementById('modalContent');
+
+            // 景点详情数据
+            const attractions = {
+                'wuhouci': {
+                    title: '武侯祠',
+                    content: `
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <img src="https://picsum.photos/id/1037/800/600" alt="武侯祠" class="w-full h-64 object-cover rounded-lg">
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-lg mb-2 text-dark">景点介绍</h4>
+                                <p class="text-gray-700 mb-4">武侯祠位于四川省成都市武侯区，是纪念三国时期蜀汉丞相诸葛亮的祠堂，也是中国唯一的君臣合祀祠庙。始建于公元223年，最初是为了纪念刘备，后来诸葛亮的武侯祠并入其中。</p>
+                                <h4 class="font-semibold text-lg mb-2 text-dark">景点亮点</h4>
+                                <ul class="space-y-2 text-gray-700 mb-4">
+                                    <li class="flex items-start"><i class="fa fa-check-circle text-secondary mt-1 mr-2"></i> <span>中国唯一的君臣合祀祠庙</span></li>
+                                    <li class="flex items-start"><i class="fa fa-check-circle text-secondary mt-1 mr-2"></i> <span>保留了大量三国时期的历史文物</span></li>
+                                    <li class="flex items-start"><i class="fa fa-check-circle text-secondary mt-1 mr-2"></i> <span>感受浓厚的三国文化氛围</span></li>
+                                </ul>
+                                <h4 class="font-semibold text-lg mb-2 text-dark">开放时间</h4>
+                                <p class="text-gray-700 mb-4">08:00 - 18:00 (最后入场17:30)</p>
+                                <h4 class="font-semibold text-lg mb-2 text-dark">门票信息</h4>
+                                <p class="text-gray-700">成人票：¥50/人，学生票：¥25/人</p>
+                            </div>
+                        </div>
+                    `
+                },
+                'jinli': {
+                    title: '锦里古街',
+                    content: `
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <img src="https://picsum.photos/id/1038/800/600" alt="锦里古街" class="w-full h-64 object-cover rounded-lg">
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-lg mb-2 text-dark">景点介绍</h4>
+                                <p class="text-gray-700 mb-4">锦里古街位于成都市武侯祠大街中段，占地30000余平方米，建筑面积14000余平方米，街道全长550米，以三国文化、川西民风民俗为特色，是成都市著名的商业步行街。</p>
+                                <h4 class="font-semibold text-lg mb-2 text-dark">景点亮点</h4>
+                                <ul class="space-y-2 text-gray-700 mb-4">
+                                    <li class="flex items-start"><i class="fa fa-check-circle text-secondary mt-1 mr-2"></i> <span>夜晚灯光璀璨，充满古风韵味</span></li>
+                                    <li class="flex items-start"><i class="fa fa-check-circle text-secondary mt-1 mr-2"></i> <span>众多特色小吃和手工艺品</span></li>
+                                    <li class="flex items-start"><i class="fa fa-check-circle text-secondary mt-1 mr-2"></i> <span>体验川西民风民俗</span></li>
+                                </ul>
+                                <h4 class="font-semibold text-lg mb-2 text-dark">开放时间</h4>
+                                <p class="text-gray-700 mb-4">全天开放 (部分店铺营业时间有所不同)</p>
+                                <h4 class="font-semibold text-lg mb-2 text-dark">门票信息</h4>
+                                <p class="text-gray-700">免费</p>
+                            </div>
+                        </div>
+                    `
+                },
+                'renmingongyuan': {
+                    title: '人民公园',
+                    content: `
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <img src="https://picsum.photos/id/1039/800/600" alt="人民公园" class="w-full h-64 object-cover rounded-lg">
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-lg mb-2 text-dark">景点介绍</h4>
+                                <p class="text-gray-700 mb-4">人民公园位于成都市青羊区少城路，占地112639平方米，是成都市中心最古老的公园之一。公园始建于1911年，原名少城公园，1950年更名为人民公园。</p>
+                                <h4 class="font-semibold text-lg mb-2 text-dark">景点亮点</h4>
+                                <ul class="space-y-2 text-gray-700 mb-4">
+                                    <li class="flex items-start"><i class="fa fa-check-circle text-secondary mt-1 mr-2"></i> <span>体验成都慢生活，喝盖碗茶</span></li>
+                                    <li class="flex items-start"><i class="fa fa-check-circle text-secondary mt-1 mr-2"></i> <span>欣赏公园内的历史建筑和园林景观</span></li>
+                                    <li class="flex items-start"><i class="fa fa-check-circle text-secondary mt-1 mr-2"></i> <span>感受当地人的悠闲生活方式</span></li>
+                                </ul>
+                                <h4 class="font-semibold text-lg mb-2 text-dark">开放时间</h4>
+                                <p class="text-gray-700 mb-4">06:00 - 22:00</p>
+                                <h4 class="font-semibold text-lg mb-2 text-dark">门票信息</h4>
+                                <p class="text-gray-700">免费</p>
+                            </div>
+                        </div>
+                    `
+                },
+                'jiuzhaigou': {
+                    title: '九寨沟',
+                    content: `
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <img src="https://picsum.photos/id/1040/800/600" alt="九寨沟" class="w-full h-64 object-cover rounded-lg">
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-lg mb-2 text-dark">景点介绍</h4>
+                                <p class="text-gray-700 mb-4">九寨沟位于四川省阿坝藏族羌族自治州九寨沟县境内，是中国第一个以保护自然风景为主要目的的自然保护区。九寨沟以典型的高山湖泊、瀑布、钙化滩流等地表水景观为主，辅以丰富多彩的生物种群和藏族风情，于1992年被联合国教科文组织列入《世界自然遗产名录》。</p>
+                                <h4 class="font-semibold text-lg mb-2 text-dark">景点亮点</h4>
+                                <ul class="space-y-2 text-gray-700 mb-4">
+                                    <li class="flex items-start"><i class="fa fa-check-circle text-secondary mt-1 mr-2"></i> <span>以翠海、叠瀑、彩林、雪峰、藏情、蓝冰"六绝"著称</span></li>
+                                    <li class="flex items-start"><i class="fa fa-check-circle text-secondary mt-1 mr-2"></i> <span>世界自然遗产，国家级自然保护区</span></li>
+                                    <li class="flex items-start"><i class="fa fa-check-circle text-secondary mt-1 mr-2"></i> <span>四季景色各异，美不胜收</span></li>
+                                </ul>
+                                <h4 class="font-semibold text-lg mb-2 text-dark">开放时间</h4>
+                                <p class="text-gray-700 mb-4">07:30 - 17:00 (旺季)</p>
+                                <h4 class="font-semibold text-lg mb-2 text-dark">门票信息</h4>
+                                <p class="text-gray-700">门票+观光车：¥280/人 (旺季)</p>
+                            </div>
+                        </div>
+                    `
+                },
+                'songpan': {
+                    title: '松潘古城',
+                    content: `
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <img src="https://picsum.photos/id/1041/800/600" alt="松潘古城" class="w-full h-64 object-cover rounded-lg">
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-lg mb-2 text-dark">景点介绍</h4>
+                                <p class="text-gray-700 mb-4">松潘古城位于四川省阿坝藏族羌族自治州松潘县，始建于唐朝，是历史上著名的边陲重镇，素有"川西门户"、"松潘天险"之称。古城依山势而建，四周环山，岷江水绕城而过，气势雄伟壮观。</p>
+                                <h4 class="font-semibold text-lg mb-2 text-dark">景点亮点</h4>
+                                <ul class="space-y-2 text-gray-700 mb-4">
+                                    <li class="flex items-start"><i class="fa fa-check-circle text-secondary mt-1 mr-2"></i> <span>保留了完整的城墙和城楼</span></li>
+                                    <li class="flex items-start"><i class="fa fa-check-circle text-secondary mt-1 mr-2"></i> <span>感受浓厚的历史氛围和民族风情</span></li>
+                                    <li class="flex items-start"><i class="fa fa-check-circle text-secondary mt-1 mr-2"></i> <span>欣赏古城的建筑风格和布局</span></li>
+                                </ul>
+                                <h4 class="font-semibold text-lg mb-2 text-dark">开放时间</h4>
+                                <p class="text-gray-700 mb-4">全天开放</p>
+                                <h4 class="font-semibold text-lg mb-2 text-dark">门票信息</h4>
+                                <p class="text-gray-700">免费 (部分景点单独收费)</p>
+                            </div>
+                        </div>
+                    `
+                },
+                'zangmi': {
+                    title: '藏迷大剧院',
+                    content: `
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <img src="https://picsum.photos/id/1042/800/600" alt="藏迷大剧院" class="w-full h-64 object-cover rounded-lg">
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-lg mb-2 text-dark">景点介绍</h4>
+                                <p class="text-gray-700 mb-4">藏迷大剧院位于四川省阿坝藏族羌族自治州九寨沟县，是由著名藏族歌手容中尔甲投资兴建的，以展示藏族文化和民俗风情为主题的大型歌舞剧院。剧院可容纳1500余名观众，每晚都会上演大型藏族原生态歌舞乐《藏迷》。</p>
+                                <h4 class="font-semibold text-lg mb-2 text-dark">景点亮点</h4>
+                                <ul class="space-y-2 text-gray-700 mb-4">
+                                    <li class="flex items-start"><i class="fa fa-check-circle text-secondary mt-1 mr-2"></i> <span>欣赏精彩的藏族歌舞表演</span></li>
+                                    <li class="flex items-start"><i class="fa fa-check-circle text-secondary mt-1 mr-2"></i> <span>了解藏族文化和民俗风情</span></li>
+                                    <li class="flex items-start"><i class="fa fa-check-circle text-secondary mt-1 mr-2"></i> <span>感受浓厚的藏族艺术氛围</span></li>
+                                </ul>
+                                <h4 class="font-semibold text-lg mb-2 text-dark">演出时间</h4>
+                                <p class="text-gray-700 mb-4">每晚 20:00 - 21:30 (具体时间以当天安排为准)</p>
+                                <h4 class="font-semibold text-lg mb-2 text-dark">门票信息</h4>
+                                <p class="text-gray-700">¥150-200/人</p>
+                            </div>
+                        </div>
+                    `
+                }
+            };
+
+            // 设置模态框内容
+            modalTitle.textContent = attractions[attractionId].title;
+            modalContent.innerHTML = attractions[attractionId].content;
+
+            // 显示模态框
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden'; // 防止背景滚动
+        }
+
+        function closeAttractionModal() {
+            const modal = document.getElementById('attractionModal');
+            modal.classList.add('hidden');
+            document.body.style.overflow = 'auto'; // 恢复背景滚动
+        }
+
+        // 点击模态框外部关闭
+        document.getElementById('attractionModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeAttractionModal();
+            }
+        });
     </script>
 </body>
 </html>

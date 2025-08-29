@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>武汉旅游路线规划</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js" defer></script>
+    
+    <!-- Tailwind 配置 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3B82F6', // 蓝色作为主色调，代表旅游中的天空和水
+                        secondary: '#10B981', // 绿色作为辅助色，代表自然和活力
+                        accent: '#F59E0B', // 橙色作为强调色，代表热情和活力
+                        dark: '#1F2937', // 深色用于文本
+                        light: '#F9FAFB', // 浅色用于背景
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                },
+            }
+        }
+    </script>
+    
+    <!-- 自定义工具类 -->
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .text-shadow {
+                text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            }
+            .bg-blur {
+                backdrop-filter: blur(8px);
+            }
+            .transition-transform {
+                transition: transform 0.3s ease;
+            }
+            .hover-scale {
+                transition: transform 0.3s ease;
+            }
+            .hover-scale:hover {
+                transform: scale(1.02);
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 min-h-screen">
+    <!-- 导航栏 -->
+    <nav id="navbar" class="fixed w-full bg-white/90 bg-blur shadow-sm z-50 transition-all duration-300">
+        <div class="container mx-auto px-4 py-3 flex items-center justify-between">
+            <div class="flex items-center space-x-2">
+                <i class="fa fa-map-marker text-primary text-2xl"></i>
+                <h1 class="text-xl font-bold text-primary">武汉旅游规划</h1>
+            </div>
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="#overview" class="font-medium text-gray-700 hover:text-primary transition-colors">概览</a>
+                <a href="#schedule" class="font-medium text-gray-700 hover:text-primary transition-colors">日程安排</a>
+                <a href="#attractions" class="font-medium text-gray-700 hover:text-primary transition-colors">景点推荐</a>
+                <a href="#transportation" class="font-medium text-gray-700 hover:text-primary transition-colors">交通信息</a>
+                <a href="#accommodation" class="font-medium text-gray-700 hover:text-primary transition-colors">住宿安排</a>
+                <a href="#budget" class="font-medium text-gray-700 hover:text-primary transition-colors">费用预算</a>
+            </div>
+            <div class="md:hidden">
+                <button id="menu-toggle" class="text-gray-700 hover:text-primary focus:outline-none">
+                    <i class="fa fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+        <!-- 移动端菜单 -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-200">
+            <div class="container mx-auto px-4 py-2 flex flex-col space-y-3">
+                <a href="#overview" class="py-2 font-medium text-gray-700 hover:text-primary transition-colors">概览</a>
+                <a href="#schedule" class="py-2 font-medium text-gray-700 hover:text-primary transition-colors">日程安排</a>
+                <a href="#attractions" class="py-2 font-medium text-gray-700 hover:text-primary transition-colors">景点推荐</a>
+                <a href="#transportation" class="py-2 font-medium text-gray-700 hover:text-primary transition-colors">交通信息</a>
+                <a href="#accommodation" class="py-2 font-medium text-gray-700 hover:text-primary transition-colors">住宿安排</a>
+                <a href="#budget" class="py-2 font-medium text-gray-700 hover:text-primary transition-colors">费用预算</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 英雄区域 -->
+    <header class="relative pt-20 pb-16 md:pt-32 md:pb-24 bg-gradient-to-br from-primary/90 to-secondary/90 text-white overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img src="https://picsum.photos/id/1036/1920/1080" alt="武汉风景" class="w-full h-full object-cover opacity-20">
+        </div>
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="max-w-3xl mx-auto text-center">
+                <h1 class="text-[clamp(2.5rem,5vw,4rem)] font-bold mb-6 leading-tight text-shadow">武汉旅游路线规划</h1>
+                <p class="text-[clamp(1rem,2vw,1.25rem)] mb-8 text-gray-100">精心设计的旅游行程，让您的武汉之旅更加便捷、舒适、难忘</p>
+                <div class="flex flex-col sm:flex-row justify-center gap-4">
+                    <a href="#schedule" class="bg-white text-primary font-semibold py-3 px-8 rounded-full shadow-lg hover:shadow-xl transition-all hover:bg-gray-50">
+                        查看行程安排
+                    </a>
+                    <a href="#budget" class="bg-transparent border-2 border-white text-white font-semibold py-3 px-8 rounded-full hover:bg-white/10 transition-all">
+                        费用预算
+                    </a>
+                </div>
+            </div>
+        </div>
+        <!-- 波浪装饰 -->
+        <div class="absolute bottom-0 left-0 w-full overflow-hidden leading-0">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none" class="w-full h-16 md:h-20 text-gray-50 fill-current">
+                <path d="M0,0V46.29c47.79,22.2,103.59,32.17,158,28,70.36-5.37,136.33-33.31,206.8-37.5C438.64,32.43,512.34,53.67,583,72.05c69.27,18,138.3,24.88,209.4,13.08,36.15-6,69.85-17.84,104.45-29.34C989.49,25,1113-14.29,1200,52.47V0Z" opacity=".25"></path>
+                <path d="M0,0V15.81C13,36.92,27.64,56.86,47.69,72.05,99.41,111.27,165,111,224.58,91.58c31.15-10.15,60.09-26.07,89.67-39.8,40.92-19,84.73-46,130.83-49.67,36.26-2.85,70.9,9.42,98.6,31.56,31.77,25.39,62.32,62,103.63,73,40.44,10.79,81.35-6.69,119.13-24.28s75.16-39,116.92-43.05c59.73-5.85,113.28,22.88,168.9,38.84,30.2,8.66,59,6.17,87.09-7.5,22.43-10.89,48-26.93,60.65-49.24V0Z" opacity=".5"></path>
+                <path d="M0,0V5.63C149.93,59,314.09,71.32,475.83,42.57c43-7.64,84.23-20.12,127.61-26.46,59-8.63,112.48,12.24,165.56,35.4C827.93,77.22,886,95.24,951.2,90c86.53-7,172.46-45.71,248.8-84.81V0Z"></path>
+            </svg>
+        </div>
+    </header>
+
+    <!-- 概览部分 -->
+    <section id="overview" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-dark">行程概览</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white rounded-xl shadow-md p-6 hover-scale">
+                    <div class="text-primary text-3xl mb-4">
+                        <i class="fa fa-calendar"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">行程日期</h3>
+                    <p class="text-gray-600">10月3日 - 10月7日</p>
+                    <p class="text-gray-600 mt-2">共5天4晚</p>
+                </div>
+                <div class="bg-white rounded-xl shadow-md p-6 hover-scale">
+                    <div class="text-secondary text-3xl mb-4">
+                        <i class="fa fa-map-o"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">行程路线</h3>
+                    <p class="text-gray-600">福州/珠海 → 成都 → 九寨沟 → 松潘 → 成都 → 福州/珠海</p>
+                </div>
+                <div class="bg-white rounded-xl shadow-md p-6 hover-scale">
+                    <div class="text-accent text-3xl mb-4">
+                        <i class="fa fa-money"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">预估费用</h3>
+                    <p class="text-gray-600">人均约 ¥3500-5000</p>
+                    <p class="text-gray-600 mt-2">包含交通、住宿、餐饮等</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 日程安排部分 -->
+    <section id="schedule" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-dark">日程安排</h2>
+            
+            <!-- 日程选项卡 -->
+            <div class="mb-8 flex flex-wrap justify-center gap-2">
+                <button class="schedule-tab py-2 px-4 rounded-full bg-primary text-white font-medium" data-day="day1">第1天</button>
+                <button class="schedule-tab py-2 px-4 rounded-full bg-gray-200 text-gray-700 font-medium" data-day="day2">第2天</button>
+                <button class="schedule-tab py-2 px-4 rounded-full bg-gray-200 text-gray-700 font-medium" data-day="day3">第3天</button>
+                <button class="schedule-tab py-2 px-4 rounded-full bg-gray-200 text-gray-700 font-medium" data-day="day4">第4天</button>
+                <button class="schedule-tab py-2 px-4 rounded-full bg-gray-200 text-gray-700 font-medium" data-day="day5">第5天</button>
+            </div>
+            
+            <!-- 日程内容 -->
+            <div class="schedule-content" id="day1">
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="bg-primary text-white p-6">
+                        <h3 class="text-2xl font-bold">10月3日 - 第一天</h3>
+                        <p class="mt-2">福州/珠海 - 成都</p>
+                    </div>
+                    <div class="p-6">
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            <div>
+                                <h4 class="font-semibold text-lg mb-3 text-primary">详细安排</h4>
+                                <ul class="space-y-3 text-gray-700">
+                                    <li class="flex items-start">
+                                        <i class="fa fa-check-circle text-secondary mt-1 mr-2"></i>
+                                        <span>上午/中午：抵达成都</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fa fa-check-circle text-secondary mt-1 mr-2"></i>
+                                        <span>下午：办理入住</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fa fa-check-circle text-secondary mt-1 mr-2"></i>
+                                        <span>下午&晚上：成都半日闲</span>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-lg mb-3 text-primary">交通安排</h4>
+                                <ul class="space-y-3 text-gray-700">
+                                    <li class="flex items-start">
+                                        <i class="fa fa-plane text-accent mt-1 mr-2"></i>
+                                        <span>飞机：福州/珠海 → 成都</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fa fa-subway text-accent mt-1 mr-2"></i>
+                                        <span>市内交通：天府/双流机场乘地铁或打车至成都东站附近酒店</span>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-lg mb-3 text-primary">费用参考</h4>
+                                <ul class="space-y-3 text-gray-700">
+                                    <li class="flex justify-between">
+                                        <span>机票</span>
+                                        <span class="font-medium">¥1000-1500+</span>
+                                    </li>
+                                    <li class="flex justify-between">
+                                        <span>市内交通</span>
+                                        <span class="font-medium">¥20-50</span>
+                                    </li>
+                                    <li class="flex justify-between">
+                                        <span>餐饮</span>
+                                        <span class="font-medium">¥80-120</span>
+                                    </li>
+                                    <li class="flex justify-between">
+                                        <span>门票（武侯祠）</span>
+                                        <span class="font-medium">¥50</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-6 bg-gray-50 p-4 rounded-lg">
+                            <h4 class="font-semibold mb-2 text-dark">行程亮点</h4>
+                            <p class="text-gray-700">抵达成都后，可根据精力选择文化体验（武侯祠、锦里）、美食探索（奎星楼街、建设路）或轻松休闲（人民公园喝盖碗茶）。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="schedule-content hidden" id="day2">
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="bg-secondary text-white p-6">
+                        <h3 class="text-2xl font-bold">10月4日 - 第二天</h3>
+                        <p class="mt-2">成都 - 九寨沟</p>
+                    </div>
+                    <div class="p-6">
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            <div>
+                                <h4 class="font-semibold text-lg mb-3 text-secondary">详细安排</h4>
+                                <ul class="space-y-3 text-gray-700">
+                                    <li class="flex items-start">
+                                        <i class="fa fa-check-circle text-primary mt-1 mr-2"></i>
+                                        <span>上午：成都东站乘高铁前往黄龙九寨站</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fa fa-check-circle text-primary mt-1 mr-2"></i>
+                                        <span>换乘景区直通车前往九寨沟景区</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fa fa-check-circle text-primary mt-1 mr-2"></i>
+                                        <span>下午：若时间允许，可安排轻松活动</span>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-lg mb-3 text-secondary">交通安排</h4>
+                                <ul class="space-y-3 text-gray-700">
+                                    <li class="flex items-start">
+                                        <i class="fa fa-train text-accent mt-1 mr-2"></i>
+                                        <span>高铁：成都东站 → 黄龙九寨站（约2小时）</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fa fa-bus text-accent mt-1 mr-2"></i>
+                                        <span>景区直通车：黄龙九寨站 → 九寨沟景区</span>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-lg mb-3 text-secondary">费用参考</h4>
+                                <ul class="space-y-3 text-gray-700">
+                                    <li class="flex justify-between">
+                                        <span>高铁票</span>
+                                        <span class="font-medium">需12306查询</span>
+                                    </li>
+                                    <li class="flex justify-between">
+                                        <span>直通车</span>
+                                        <span class="font-medium">需九旅悦行查询</span>
+                                    </li>
+                                    <li class="flex justify-between">
+                                        <span>住宿</span>
+                                        <span class="font-medium">¥300-600+</span>
+                                    </li>
+                                    <li class="flex justify-between">
+                                        <span>演出票（可选）</span>
+                                        <span class="font-medium">¥150-200</span>
+                                    </li>
+                                    <li class="flex justify-between">
+                                        <span>餐饮</span>
+                                        <span class="font-medium">¥80-120</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-6 bg-gray-50 p-4 rounded-lg">
+                            <h4 class="font-semibold mb-2 text-dark">行程亮点</h4>
+                            <p class="text-gray-700">下午可选择观赏藏迷大剧院的民俗歌舞表演，或体验当地特色藏餐（牦牛肉火锅、酥油茶等）。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="schedule-content hidden" id="day3">
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="bg-accent text-white p-6">
+                        <h3 class="text-2xl font-bold">10月5日 - 第三天</h3>
+                        <p class="mt-2">九寨沟深度游</p>
+                    </div>
+                    <div class="p-6">
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            <div>
+                                <h4 class="font-semibold text-lg mb-3 text-accent">详细安排</h4>
+                                <ul class="space-y-3 text-gray-700">
+                                    <li class="flex items-start">
+                                        <i class="fa fa-check-circle text-primary mt-1 mr-2"></i>
+                                        <span>全天：九寨沟景区游览</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fa fa-check-circle text-primary mt-1 mr-2"></i>
+                                        <span>建议7:30开园时进入，避开人流</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fa fa-check-circle text-primary mt-1 mr-2"></i>
+                                        <span>游览Y字形景区的主要景点</span>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-lg mb-3 text-accent">交通安排</h4>
+                                <ul class="space-y-3 text-gray-700">
+                                    <li class="flex items-start">
+                                        <i class="fa fa-bus text-accent mt-1 mr-2"></i>
+                                        <span>景区观光车：必须购买，用于景点间交通</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fa fa-map-signs text-accent mt-1 mr-2"></i>
+                                        <span>建议路线：先乘观光车至山顶，再自上而下徒步游览</span>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-lg mb-3 text-accent">费用参考</h4>
+                                <ul class="space-y-3 text-gray-700">
+                                    <li class="flex justify-between">
+                                        <span>门票+观光车</span>
+                                        <span class="font-medium">¥280（旺季）</span>
+                                    </li>
+                                    <li class="flex justify-between">
+                                        <span>住宿</span>
+                                        <span class="font-medium">¥300-600+</span>
+                                    </li>
+                                    <li class="flex justify-between">
+                                        <span>餐饮</span>
+                                        <span class="font-medium">¥50-100</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-6 bg-gray-50 p-4 rounded-lg">
+                            <h4 class="font-semibold mb-2 text-dark">行程亮点</h4>
+                            <p class="text-gray-700">九寨沟的主要景点包括长海、原始森林、五花海、珍珠滩瀑布、诺日朗瀑布、犀牛海、树正群海等。午餐可在诺日朗服务中心用餐，或自带干粮和水。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="schedule-content hidden" id="day4">
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="bg-primary text-white p-6">
+                        <h3 class="text-2xl font-bold">10月6日 - 第四天</h3>
+                        <p class="mt-2">九寨沟 - 松潘 - 成都</p>
+                    </div>
+                    <div class="p-6">
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            <div>
+                                <h4 class="font-semibold text-lg mb-3 text-primary">详细安排</h4>
+                                <ul class="space-y-3 text-gray-700">
+                                    <li class="flex items-start">
+                                        <i class="fa fa-check-circle text-secondary mt-1 mr-2"></i>
+                                        <span>上午：从九寨沟口返回松潘</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fa fa-check-circle text-secondary mt-1 mr-2"></i>
+                                        <span>松潘古城半日游</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fa fa-check-circle text-secondary mt-1 mr-2"></i>
+                                        <span>下午：从松潘站乘高铁返回成都</span>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-lg mb-3 text-primary">交通安排</h4>
+                                <ul class="space-y-3 text-gray-700">
+                                    <li class="flex items-start">
+                                        <i class="fa fa-bus text-accent mt-1 mr-2"></i>
+                                        <span>大巴/拼车：九寨沟口 → 松潘（约2-3小时）</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fa fa-train text-accent mt-1 mr-2"></i>
+                                        <span>高铁：松潘站 → 成都东站</span>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-lg mb-3 text-primary">费用参考</h4>
+                                <ul class="space-y-3 text-gray-700">
+                                    <li class="flex justify-between">
+                                        <span>九寨沟-松潘交通</span>
+                                        <span class="font-medium">¥45-56</span>
+                                    </li>
+                                    <li class="flex justify-between">
+                                        <span>高铁票</span>
+                                        <span class="font-medium">需12306查询</span>
+                                    </li>
+                                    <li class="flex justify-between">
+                                        <span>住宿</span>
+                                        <span class="font-medium">¥200-400</span>
+                                    </li>
+                                    <li class="flex justify-between">
+                                        <span>餐饮</span>
+                                        <span class="font-medium">¥50-80</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-6 bg-gray-50 p-4 rounded-lg">
+                            <h4 class="font-semibold mb-2 text-dark">行程亮点</h4>
+                            <p class="text-gray-700">利用中转时间游览松潘古城，欣赏松州古城墙，感受历史风貌，在古城内闲逛，品尝当地小吃。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="schedule-content hidden" id="day5">
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="bg-secondary text-white p-6">
+                        <h3 class="text-2xl font-bold">10月7日 - 第五天</h3>
+                        <p class="mt-2">成都 - 福州/珠海</p>
+                    </div>
+                    <div class="p-6">
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            <div>
+                                <h4 class="font-semibold text-lg mb-3 text-secondary">详细安排</h4>
+                                <ul class="space-y-3 text-gray-700">
+                                    <li class="flex items-start">
+                                        <i class="fa fa-check-circle text-primary mt-1 mr-2"></i>
+                                        <span>上午：酒店退房</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fa fa-check-circle text-primary mt-1 mr-2"></i>
+                                        <span>前往机场</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fa fa-check-circle text-primary mt-1 mr-2"></i>
+                                        <span>搭乘航班返回福州/珠海</span>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-lg mb-3 text-secondary">交通安排</h4>
+                                <ul class="space-y-3 text-gray-700">
+                                    <li class="flex items-start">
+                                        <i class="fa fa-taxi text-accent mt-1 mr-2"></i>
+                                        <span>市内交通：酒店打车或地铁至机场</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fa fa-plane text-accent mt-1 mr-2"></i>
+                                        <span>飞机：成都 → 福州/珠海</span>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-lg mb-3 text-secondary">费用参考</h4>
+                                <ul class="space-y-3 text-gray-700">
+                                    <li class="flex justify-between">
+                                        <span>市内交通</span>
+                                        <span class="font-medium">¥20-50</span>
+                                    </li>
+                                    <li class="flex justify-between">
+                                        <span>机票</span>
+                                        <span class="font-medium">¥1000-1500+</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-6 bg-gray-50 p-4 rounded-lg">
+                            <h4 class="font-semibold mb-2 text-dark">行程亮点</h4>
+                            <p class="text-gray-700">结束愉快的成都-九寨沟之旅，返回温暖的家。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 景点推荐部分 -->
+    <section id="attractions" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-dark">景点推荐</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- 武侯祠 -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden hover-scale">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://picsum.photos/id/1037/600/400" alt="武侯祠" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl font-bold text-primary">武侯祠</h3>
+                            <span class="bg-accent/10 text-accent text-sm px-2 py-1 rounded">历史文化</span>
+                        </div>
+                        <p class="text-gray-600 mb-4">纪念三国时期蜀汉丞相诸葛亮的祠堂，是中国唯一的君臣合祀祠庙。</p>
+                        <div class="flex items-center text-sm text-gray-500">
+                            <i class="fa fa-map-marker mr-1"></i>
+                            <span>成都市武侯区</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 锦里古街 -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden hover-scale">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://picsum.photos/id/1038/600/400" alt="锦里古街" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl font-bold text-primary">锦里古街</h3>
+                            <span class="bg-accent/10 text-accent text-sm px-2 py-1 rounded">文化古街</span>
+                        </div>
+                        <p class="text-gray-600 mb-4">成都最具代表性的古街之一，夜晚灯光璀璨，充满韵味，有众多特色小吃和手工艺品。</p>
+                        <div class="flex items-center text-sm text-gray-500">
+                            <i class="fa fa-map-marker mr-1"></i>
+                            <span>成都市武侯区</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 人民公园 -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden hover-scale">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://picsum.photos/id/1039/600/400" alt="人民公园" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl font-bold text-primary">人民公园</h3>
+                            <span class="bg-accent/10 text-accent text-sm px-2 py-1 rounded">休闲公园</span>
+                        </div>
+                        <p class="text-gray-600 mb-4">体验成都慢生活的好去处，可以在公园里喝盖碗茶，感受当地人的悠闲生活。</p>
+                        <div class="flex items-center text-sm text-gray-500">
+                            <i class="fa fa-map-marker mr-1"></i>
+                            <span>成都市青羊区</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 九寨沟 -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden hover-scale">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://picsum.photos/id/1040/600/400" alt="九寨沟" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl font-bold text-primary">九寨沟</h3>
+                            <span class="bg-accent/10 text-accent text-sm px-2 py-1 rounded">自然景观</span>
+                        </div>
+                        <p class="text-gray-600 mb-4">世界自然遗产，以翠海、叠瀑、彩林、雪峰、藏情、蓝冰"六绝"著称于世。</p>
+                        <div class="flex items-center text-sm text-gray-500">
+                            <i class="fa fa-map-marker mr-1"></i>
+                            <span>阿坝藏族羌族自治州九寨沟县</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 松潘古城 -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden hover-scale">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://picsum.photos/id/1041/600/400" alt="松潘古城" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl font-bold text-primary">松潘古城</h3>
+                            <span class="bg-accent/10 text-accent text-sm px-2 py-1 rounded">历史古城</span>
+                        </div>
+                        <p class="text-gray-600 mb-4">有着悠久历史的古城，保留了完整的城墙和城楼，可以感受浓厚的历史氛围。</p>
+                        <div class="flex items-center text-sm text-gray-500">
+                            <i class="fa fa-map-marker mr-1"></i>
+                            <span>阿坝藏族羌族自治州松潘县</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 藏迷大剧院 -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden hover-scale">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://picsum.photos/id/1042/600/400" alt="藏迷大剧院" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl font-bold text-primary">藏迷大剧院</h3>
+                            <span class="bg-accent/10 text-accent text-sm px-2 py-1 rounded">文化体验</span>
+                        </div>
+                        <p class="text-gray-600 mb-4">欣赏精彩的藏族歌舞表演，了解藏族文化和民俗风情的好去处。</p>
+                        <div class="flex items-center text-sm text-gray-500">
+                            <i class="fa fa-map-marker mr-1"></i>
+                            <span>阿坝藏族羌族自治州九寨沟县</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 交通信息部分 -->
+    <section id="transportation" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-dark">交通信息</h2>
+            
+            <div class="bg-gray-50 rounded-xl p-6 shadow-md mb-8">
+                <h3 class="text-2xl font-bold text-primary mb-4">城市间交通</h3>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left">
+                        <thead>
+                            <tr class="bg-gray-100">
+                                <th class="py-3 px-4 font-semibold text-gray-700">路线</th>
+                                <th class="py-3 px-4 font-semibold text-gray-700">交通方式</th>
+                                <th class="py-3 px-4 font-semibold text-gray-700">时长</th>
+                                <th class="py-3 px-4 font-semibold text-gray-700">费用</th>
+                                <th class="py-3 px-4 font-semibold text-gray-700">备注</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-200">
+                            <tr>
+                                <td class="py-3 px-4">福州/珠海 → 成都</td>
+                                <td class="py-3 px-4"><i class="fa fa-plane text-accent mr-1"></i> 飞机</td>
+                                <td class="py-3 px-4">约2.5-3.5小时</td>
+                                <td class="py-3 px-4">¥1000-1500+</td>
+                                <td class="py-3 px-4">建议选择上午或中午抵达的航班</td>
+                            </tr>
+                            <tr>
+                                <td class="py-3 px-4">成都 → 黄龙九寨站</td>
+                                <td class="py-3 px-4"><i class="fa fa-train text-accent mr-1"></i> 高铁</td>
+                                <td class="py-3 px-4">约2小时</td>
+                                <td class="py-3 px-4">需12306查询</td>
+                                <td class="py-3 px-4">C字头列车</td>
+                            </tr>
+                            <tr>
+                                <td class="py-3 px-4">黄龙九寨站 → 九寨沟景区</td>
+                                <td class="py-3 px-4"><i class="fa fa-bus text-accent mr-1"></i> 景区直通车</td>
+                                <td class="py-3 px-4">约1.5小时</td>
+                                <td class="py-3 px-4">需九旅悦行查询</td>
+                                <td class="py-3 px-4">有多个班次</td>
+                            </tr>
+                            <tr>
+                                <td class="py-3 px-4">九寨沟口 → 松潘</td>
+                                <td class="py-3 px-4"><i class="fa fa-bus text-accent mr-1"></i> 大巴/拼车</td>
+                                <td class="py-3 px-4">约2-3小时</td>
+                                <td class="py-3 px-4">¥45-56</td>
+                                <td class="py-3 px-4">可在"畅行阿坝"小程序预订</td>
+                            </tr>
+                            <tr>
+                                <td class="py-3 px-4">松潘站 → 成都</td>
+                                <td class="py-3 px-4"><i class="fa fa-train text-accent mr-1"></i> 高铁</td>
+                                <td class="py-3 px-4">约2小时</td>
+                                <td class="py-3 px-4">需12306查询</td>
+                                <td class="py-3 px-4">C字头列车</td>
+                            </tr>
+                            <tr>
+                                <td class="py-3 px-4">成都 → 福州/珠海</td>
+                                <td class="py-3 px-4"><i class="fa fa-plane text-accent mr-1"></i> 飞机</td>
+                                <td class="py-3 px-4">约2.5-3.5小时</td>
+                                <td class="py-3 px-4">¥1000-1500+</td>
+                                <td class="py-3 px-4">机票价格浮动较大</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <div class="bg-gray-50 rounded-xl p-6 shadow-md">
+                <h3 class="text-2xl font-bold text-primary mb-4">市内交通</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-white p-4 rounded-lg">
+                        <h4 class="font-semibold text-lg mb-3 text-secondary">成都</h4>
+                        <ul class="space-y-3 text-gray-700">
+                            <li class="flex items-start">
+                                <i class="fa fa-subway text-accent mt-1 mr-2"></i>
+                                <span>地铁：覆盖主要景点和交通枢纽，便捷且价格实惠</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-taxi text-accent mt-1 mr-2"></i>
+                                <span>出租车：起步价约8-10元，网约车也很方便</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-bus text-accent mt-1 mr-2"></i>
+                                <span>公交：线路覆盖广泛，可使用天府通卡或手机支付</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="bg-white p-4 rounded-lg">
+                        <h4 class="font-semibold text-lg mb-3 text-secondary">九寨沟地区</h4>
+                        <ul class="space-y-3 text-gray-700">
+                            <li class="flex items-start">
+                                <i class="fa fa-bus text-accent mt-1 mr-2"></i>
+                                <span>景区观光车：九寨沟景区内必须乘坐的交通工具</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-car text-accent mt-1 mr-2"></i>
+                                <span>包车/拼车：景区间交通主要依靠包车或拼车</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-info-circle text-accent mt-1 mr-2"></i>
+                                <span>当地交通：可使用"九旅悦行"和"畅行阿坝"小程序预订</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 住宿安排部分 -->
+    <section id="accommodation" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-dark">住宿安排</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- 成都东站附近酒店 -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden hover-scale">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-primary mb-2">成都东站附近酒店</h3>
+                        <div class="flex items-center text-sm text-gray-500 mb-4">
+                            <i class="fa fa-calendar mr-1"></i>
+                            <span>入住日期：10月3日、10月6日</span>
+                        </div>
+                        <div class="mb-4">
+                            <div class="flex items-center text-gray-700 mb-1">
+                                <i class="fa fa-map-marker text-accent mr-2"></i>
+                                <span>位置：成都东站附近</span>
+                            </div>
+                            <div class="flex items-center text-gray-700 mb-1">
+                                <i class="fa fa-money text-accent mr-2"></i>
+                                <span>价格：¥200-400/晚</span>
+                            </div>
+                            <div class="flex items-center text-gray-700">
+                                <i class="fa fa-star text-accent mr-2"></i>
+                                <span>推荐理由：交通便利，靠近高铁站和地铁站</span>
+                            </div>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="bg-primary/10 text-primary text-sm px-2 py-1 rounded">便捷出行</span>
+                            <button class="text-primary hover:text-primary/80 font-medium text-sm">查看推荐酒店 <i class="fa fa-arrow-right ml-1"></i></button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 九寨沟沟口酒店 -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden hover-scale">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-primary mb-2">九寨沟沟口酒店</h3>
+                        <div class="flex items-center text-sm text-gray-500 mb-4">
+                            <i class="fa fa-calendar mr-1"></i>
+                            <span>入住日期：10月4日</span>
+                        </div>
+                        <div class="mb-4">
+                            <div class="flex items-center text-gray-700 mb-1">
+                                <i class="fa fa-map-marker text-accent mr-2"></i>
+                                <span>位置：九寨沟沟口</span>
+                            </div>
+                            <div class="flex items-center text-gray-700 mb-1">
+                                <i class="fa fa-money text-accent mr-2"></i>
+                                <span>价格：¥300-600+/晚（旺季价）</span>
+                            </div>
+                            <div class="flex items-center text-gray-700">
+                                <i class="fa fa-star text-accent mr-2"></i>
+                                <span>推荐理由：靠近景区入口，方便次日游览</span>
+                            </div>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="bg-primary/10 text-primary text-sm px-2 py-1 rounded">景区附近</span>
+                            <button class="text-primary hover:text-primary/80 font-medium text-sm">查看推荐酒店 <i class="fa fa-arrow-right ml-1"></i></button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 九寨沟沟口或川主寺镇酒店 -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden hover-scale">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-primary mb-2">九寨沟沟口或川主寺镇酒店</h3>
+                        <div class="flex items-center text-sm text-gray-500 mb-4">
+                            <i class="fa fa-calendar mr-1"></i>
+                            <span>入住日期：10月5日</span>
+                        </div>
+                        <div class="mb-4">
+                            <div class="flex items-center text-gray-700 mb-1">
+                                <i class="fa fa-map-marker text-accent mr-2"></i>
+                                <span>位置：九寨沟沟口或川主寺镇</span>
+                            </div>
+                            <div class="flex items-center text-gray-700 mb-1">
+                                <i class="fa fa-money text-accent mr-2"></i>
+                                <span>价格：¥300-600+/晚（旺季价）</span>
+                            </div>
+                            <div class="flex items-center text-gray-700">
+                                <i class="fa fa-star text-accent mr-2"></i>
+                                <span>推荐理由：方便次日前往黄龙或返回成都</span>
+                            </div>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="bg-primary/10 text-primary text-sm px-2 py-1 rounded">交通中转</span>
+                            <button class="text-primary hover:text-primary/80 font-medium text-sm">查看推荐酒店 <i class="fa fa-arrow-right ml-1"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-10 bg-white p-6 rounded-xl shadow-md">
+                <h3 class="text-2xl font-bold text-primary mb-4">住宿小贴士</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="flex items-start">
+                        <div class="bg-secondary/10 rounded-full p-2 mr-4">
+                            <i class="fa fa-calendar-check-o text-secondary text-xl"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-lg mb-1 text-dark">提前预订</h4>
+                            <p class="text-gray-600">特别是在旅游旺季（如国庆节），建议提前至少1-2个月预订酒店，以确保获得理想的住宿和合理的价格。</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start">
+                        <div class="bg-secondary/10 rounded-full p-2 mr-4">
+                            <i class="fa fa-map-o text-secondary text-xl"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-lg mb-1 text-dark">位置选择</h4>
+                            <p class="text-gray-600">选择靠近交通枢纽或景区的酒店可以节省通勤时间，提高旅行效率。成都建议选择东站附近，九寨沟建议选择沟口附近。</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start">
+                        <div class="bg-secondary/10 rounded-full p-2 mr-4">
+                            <i class="fa fa-shield text-secondary text-xl"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-lg mb-1 text-dark">安全第一</h4>
+                            <p class="text-gray-600">选择正规酒店，注意保管个人财物，特别是在旅游旺季人流较多的情况下。</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start">
+                        <div class="bg-secondary/10 rounded-full p-2 mr-4">
+                            <i class="fa fa-wifi text-secondary text-xl"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-lg mb-1 text-dark">必要设施</h4>
+                            <p class="text-gray-600">确认酒店是否提供免费Wi-Fi、热水、空调等基本设施，以及是否有停车场（如果自驾）。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 费用预算部分 -->
+    <section id="budget" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-dark">费用预算</h2>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-5 gap-8">
+                <div class="lg:col-span-3 bg-gray-50 rounded-xl p-6 shadow-md">
+                    <h3 class="text-2xl font-bold text-primary mb-6">费用明细（人均）</h3>
+                    
+                    <div class="space-y-6">
+                        <!-- 交通费用 -->
+                        <div class="bg-white p-4 rounded-lg">
+                            <h4 class="font-semibold text-lg mb-3 flex items-center text-secondary">
+                                <i class="fa fa-plane text-accent mr-2"></i>
+                                交通费用
+                            </h4>
+                            <div class="overflow-x-auto">
+                                <table class="w-full text-left">
+                                    <thead>
+                                        <tr class="border-b border-gray-200">
+                                            <th class="py-2 px-3 font-semibold text-gray-700">项目</th>
+                                            <th class="py-2 px-3 font-semibold text-gray-700 text-right">费用</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr class="border-b border-gray-100">
+                                            <td class="py-2 px-3 text-gray-700">往返机票（福州/珠海-成都）</td>
+                                            <td class="py-2 px-3 text-gray-700 text-right">¥2000-3000+</td>
+                                        </tr>
+                                        <tr class="border-b border-gray-100">
+                                            <td class="py-2 px-3 text-gray-700">成都-黄龙九寨站高铁往返</td>
+                                            <td class="py-2 px-3 text-gray-700 text-right">¥？（需12306查询）</td>
+                                        </tr>
+                                        <tr class="border-b border-gray-100">
+                                            <td class="py-2 px-3 text-gray-700">景区直通车</td>
+                                            <td class="py-2 px-3 text-gray-700 text-right">¥？（需九旅悦行查询）</td>
+                                        </tr>
+                                        <tr class="border-b border-gray-100">
+                                            <td class="py-2 px-3 text-gray-700">九寨沟-松潘交通</td>
+                                            <td class="py-2 px-3 text-gray-700 text-right">¥45-56</td>
+                                        </tr>
+                                        <tr class="border-b border-gray-100">
+                                            <td class="py-2 px-3 text-gray-700">市内交通（地铁、打车等）</td>
+                                            <td class="py-2 px-3 text-gray-700 text-right">¥100-200</td>
+                                        </tr>
+                                        <tr class="bg-gray-50">
+                                            <td class="py-2 px-3 font-medium text-gray-800">交通费用总计</td>
+                                            <td class="py-2 px-3 font-medium text-gray-800 text-right">¥2145-3256+</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        
+                        <!-- 住宿费用 -->
+                        <div class="bg-white p-4 rounded-lg">
+                            <h4 class="font-semibold text-lg mb-3 flex items-center text-secondary">
+                                <i class="fa fa-bed text-accent mr-2"></i>
+                                住宿费用
+                            </h4>
+                            <div class="overflow-x-auto">
+                                <table class="w-full text-left">
+                                    <thead>
+                                        <tr class="border-b border-gray-200">
+                                            <th class="py-2 px-3 font-semibold text-gray-700">项目</th>
+                                            <th class="py-2 px-3 font-semibold text-gray-700 text-right">费用</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr class="border-b border-gray-100">
+                                            <td class="py-2 px-3 text-gray-700">成都东站附近酒店（2晚）</td>
+                                            <td class="py-2 px-3 text-gray-700 text-right">¥400-800</td>
+                                        </tr>
+                                        <tr class="border-b border-gray-100">
+                                            <td class="py-2 px-3 text-gray-700">九寨沟沟口酒店（1晚）</td>
+                                            <td class="py-2 px-3 text-gray-700 text-right">¥300-600+</td>
+                                        </tr>
+                                        <tr class="border-b border-gray-100">
+                                            <td class="py-2 px-3 text-gray-700">九寨沟沟口或川主寺镇酒店（1晚）</td>
+                                            <td class="py-2 px-3 text-gray-700 text-right">¥300-600+</td>
+                                        </tr>
+                                        <tr class="bg-gray-50">
+                                            <td class="py-2 px-3 font-medium text-gray-800">住宿费用总计</td>
+                                            <td class="py-2 px-3 font-medium text-gray-800 text-right">¥1000-2000+</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        
+                        <!-- 餐饮和门票费用 -->
+                        <div class="bg-white p-4 rounded-lg">
+                            <h4 class="font-semibold text-lg mb-3 flex items-center text-secondary">
+                                <i class="fa fa-cutlery text-accent mr-2"></i>
+                                餐饮和门票费用
+                            </h4>
+                            <div class="overflow-x-auto">
+                                <table class="w-full text-left">
+                                    <thead>
+                                        <tr class="border-b border-gray-200">
+                                            <th class="py-2 px-3 font-semibold text-gray-700">项目</th>
+                                            <th class="py-2 px-3 font-semibold text-gray-700 text-right">费用</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr class="border-b border-gray-100">
+                                            <td class="py-2 px-3 text-gray-700">餐饮（5天）</td>
+                                            <td class="py-2 px-3 text-gray-700 text-right">¥400-600</td>
+                                        </tr>
+                                        <tr class="border-b border-gray-100">
+                                            <td class="py-2 px-3 text-gray-700">九寨沟门票+观光车</td>
+                                            <td class="py-2 px-3 text-gray-700 text-right">¥280</td>
+                                        </tr>
+                                        <tr class="border-b border-gray-100">
+                                            <td class="py-2 px-3 text-gray-700">武侯祠门票</td>
+                                            <td class="py-2 px-3 text-gray-700 text-right">¥50</td>
+                                        </tr>
+                                        <tr class="border-b border-gray-100">
+                                            <td class="py-2 px-3 text-gray-700">藏迷大剧院演出票（可选）</td>
+                                            <td class="py-2 px-3 text-gray-700 text-right">¥150-200</td>
+                                        </tr>
+                                        <tr class="bg-gray-50">
+                                            <td class="py-2 px-3 font-medium text-gray-800">餐饮和门票费用总计</td>
+                                            <td class="py-2 px-3 font-medium text-gray-800 text-right">¥880-1130</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="lg:col-span-2">
+                    <!-- 费用总计 -->
+                    <div class="bg-gray-50 rounded-xl p-6 shadow-md mb-8">
+                        <h3 class="text-2xl font-bold text-primary mb-6">费用总计</h3>
+                        <div class="bg-white p-4 rounded-lg mb-4">
+                            <div class="flex justify-between items-center py-2 border-b border-gray-100">
+                                <span class="text-gray-700">交通费用</span>
+                                <span class="text-gray-700 font-medium">¥2145-3256+</span>
+                            </div>
+                            <div class="flex justify-between items-center py-2 border-b border-gray-100">
+                                <span class="text-gray-700">住宿费用</span>
+                                <span class="text-gray-700 font-medium">¥1000-2000+</span>
+                            </div>
+                            <div class="flex justify-between items-center py-2 border-b border-gray-100">
+                                <span class="text-gray-700">餐饮和门票费用</span>
+                                <span class="text-gray-700 font-medium">¥880-1130</span>
+                            </div>
+                            <div class="flex justify-between items-center py-3">
+                                <span class="text-gray-900 font-bold text-lg">总预算（人均）</span>
+                                <span class="text-primary font-bold text-lg">¥4025-6386+</span>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 text-sm">注：费用仅供参考，实际花费可能因季节、预订时间、个人消费习惯等因素而有所不同。建议预留一定的灵活资金，以应对可能的额外支出。</p>
+                    </div>
+
+                    <!-- 费用图表 -->
+                    <div class="bg-gray-50 rounded-xl p-6 shadow-md">
+                        <h3 class="text-2xl font-bold text-primary mb-6">费用分布</h3>
+                        <div class="bg-white p-4 rounded-lg">
+                            <canvas id="budgetChart" height="250"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="bg-dark text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4 flex items-center">
+                        <i class="fa fa-map-marker text-primary mr-2"></i>
+                        武汉旅游规划
+                    </h3>
+                    <p class="text-gray-400">为您提供最优质的武汉旅游路线规划服务，让您的旅行更加便捷、舒适、难忘。</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-lg mb-4">快速链接</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#overview" class="hover:text-primary transition-colors">概览</a></li>
+                        <li><a href="#schedule" class="hover:text-primary transition-colors">日程安排</a></li>
+                        <li><a href="#attractions" class="hover:text-primary transition-colors">景点推荐</a></li>
+                        <li><a href="#transportation" class="hover:text-primary transition-colors">交通信息</a></li>
+                        <li><a href="#accommodation" class="hover:text-primary transition-colors">住宿安排</a></li>
+                        <li><a href="#budget" class="hover:text-primary transition-colors">费用预算</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-lg mb-4">实用信息</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-primary transition-colors">武汉天气</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors">当地美食</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors">旅游攻略</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors">常见问题</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-lg mb-4">联系我们</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li class="flex items-center"><i class="fa fa-envelope text-primary mr-2"></i> info@wuhantour.com</li>
+                        <li class="flex items-center"><i class="fa fa-phone text-primary mr-2"></i> 123-456-7890</li>
+                        <li class="flex items-center"><i class="fa fa-map-marker text-primary mr-2"></i> 武汉市武昌区</li>
+                    </ul>
+                    <div class="mt-4 flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-primary transition-colors"><i class="fa fa-weixin text-xl"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-primary transition-colors"><i class="fa fa-weibo text-xl"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-primary transition-colors"><i class="fa fa-instagram text-xl"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-primary transition-colors"><i class="fa fa-facebook text-xl"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-500 text-sm">
+                <p>&copy; 2023 武汉旅游规划 版权所有</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // 导航栏滚动效果
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('py-2', 'shadow');
+                navbar.classList.remove('py-3', 'shadow-sm');
+            } else {
+                navbar.classList.add('py-3', 'shadow-sm');
+                navbar.classList.remove('py-2', 'shadow');
+            }
+        });
+
+        // 移动端菜单切换
+        const menuToggle = document.getElementById('menu-toggle');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        menuToggle.addEventListener('click', function() {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // 日程选项卡切换
+        const scheduleTabs = document.querySelectorAll('.schedule-tab');
+        const scheduleContents = document.querySelectorAll('.schedule-content');
+
+        scheduleTabs.forEach(tab => {
+            tab.addEventListener('click', function() {
+                // 移除所有选项卡的活动状态
+                scheduleTabs.forEach(t => {
+                    t.classList.remove('bg-primary', 'text-white');
+                    t.classList.add('bg-gray-200', 'text-gray-700');
+                });
+
+                // 添加当前选项卡的活动状态
+                this.classList.remove('bg-gray-200', 'text-gray-700');
+                this.classList.add('bg-primary', 'text-white');
+
+                // 隐藏所有内容
+                scheduleContents.forEach(content => {
+                    content.classList.add('hidden');
+                });
+
+                // 显示当前内容
+                const day = this.getAttribute('data-day');
+                document.getElementById(day).classList.remove('hidden');
+            });
+        });
+
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+
+                    // 如果是移动菜单，点击后关闭
+                    if (!mobileMenu.classList.contains('hidden')) {
+                        mobileMenu.classList.add('hidden');
+                    }
+                }
+            });
+        });
+
+        // 费用图表
+        function initChart() {
+            if (typeof Chart !== 'undefined') {
+                const ctx = document.getElementById('budgetChart').getContext('2d');
+                const budgetChart = new Chart(ctx, {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['交通费用', '住宿费用', '餐饮费用', '门票费用'],
+                        datasets: [{
+                            data: [35, 30, 20, 15],
+                            backgroundColor: [
+                                '#3B82F6', // 蓝色
+                                '#10B981', // 绿色
+                                '#F59E0B', // 橙色
+                                '#6366F1'  // 靛蓝色
+                            ],
+                            borderWidth: 1
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        plugins: {
+                            legend: {
+                                position: 'right',
+                            },
+                            tooltip: {
+                                callbacks: {
+                                    label: function(context) {
+                                        return context.label + ': ' + context.raw + '%';
+                                    }
+                                }
+                            }
+                        }
+                    }
+                });
+            } else {
+                // 如果Chart未定义，延迟一段时间后重试
+                setTimeout(initChart, 100);
+            }
+        }
+
+        // 在页面加载完成后初始化图表
+        window.addEventListener('load', initChart);
+    </script>
+</body>
+</html>
